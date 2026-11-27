@@ -1,0 +1,1 @@
+"""CareerPilot-MINI application module."""

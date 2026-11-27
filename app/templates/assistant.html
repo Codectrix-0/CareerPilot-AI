@@ -1,0 +1,173 @@
+
+{% extends "base.html" %}
+{% block title %}AI Career Assistant | CareerPilot AI{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a class="brand" href="{{ url_for('main.dashboard') }}">
+            <span class="brand-icon">
+                <i class="bi bi-compass-fill"></i>
+            </span>
+            CareerPilot<span class="brand-ai">AI</span>
+        </a>
+
+        <p class="menu-label">MENU</p>
+
+        <a class="side-link" href="{{ url_for('main.dashboard') }}">
+            <i class="bi bi-grid"></i> Dashboard
+        </a>
+
+        <a class="side-link" href="{{ url_for('main.profile') }}">
+            <i class="bi bi-person"></i> My Profile
+        </a>
+
+        <a class="side-link active" href="{{ url_for('main.assistant') }}">
+            <i class="bi bi-stars"></i> AI Assistant
+        </a>
+
+        <a class="side-link" href="{{ url_for('main.careers') }}">
+            <i class="bi bi-compass"></i> Explore Careers
+        </a>
+
+        <div class="sidebar-bottom">
+            <a class="side-link logout-link" href="{{ url_for('main.logout') }}">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="small-muted">YOUR PERSONAL GUIDE</span>
+                <h5>AI Career Assistant</h5>
+            </div>
+
+            <div class="avatar">
+                {{ current_user.name[0]|upper }}
+            </div>
+        </header>
+
+        <!-- Chat Interface -->
+        <section class="chat-wrapper">
+
+            <!-- Chat Header -->
+            <div class="chat-heading">
+
+                <div class="chat-bot-icon">
+                    <i class="bi bi-stars"></i>
+                </div>
+
+                <div>
+                    <h4>CareerPilot Assistant</h4>
+                    <p>
+                        <span class="chat-online"></span>
+                        Career guidance assistant
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="clearChatBtn"
+                    class="btn btn-outline-danger btn-sm ms-auto">
+                    <i class="bi bi-trash"></i> Delete History
+                </button>
+
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+
+                <!-- Previously saved messages -->
+                {% for message in chat_history %}
+                <div
+                    class="saved-chat-message"
+                    data-role="{{ message.role }}"
+                    data-content="{{ message.content|e }}"
+                    hidden>
+                </div>
+                {% endfor %}
+
+                <!-- Welcome Message -->
+                <div class="message-row assistant-row">
+                    <div class="message-avatar">
+                        <i class="bi bi-stars"></i>
+                    </div>
+
+                    <div class="message-bubble">
+                        Hi {{ current_user.name }}! 👋
+
+                        I'm your CareerPilot assistant.
+
+                        Ask me about career options, subjects,
+                        courses or study paths.
+
+                        What would you like help with today?
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Suggested Questions -->
+            <div class="chat-suggestions">
+
+                <button
+                    type="button"
+                    class="suggestion-btn"
+                    data-question="What careers can I explore after Class 12?">
+                    Careers after Class 12
+                </button>
+
+                <button
+                    type="button"
+                    class="suggestion-btn"
+                    data-question="How do I choose a career based on my interests?">
+                    Help me choose a career
+                </button>
+
+                <button
+                    type="button"
+                    class="suggestion-btn"
+                    data-question="What skills should I develop as a student?">
+                    Skills to develop
+                </button>
+
+            </div>
+
+            <!-- Chat Input -->
+            <form class="chat-input-area" id="chatForm">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Ask anything about your career..."
+                    maxlength="1000"
+                    autocomplete="off"
+                    required>
+
+                <button
+                    type="submit"
+                    id="sendButton"
+                    aria-label="Send message">
+
+                    <i class="bi bi-send-fill"></i>
+
+                </button>
+
+            </form>
+
+            <p class="chat-disclaimer">
+                AI responses can contain mistakes. Verify important
+                education and admission information with official sources.
+            </p>
+
+        </section>
+
+    </main>
+</div>
+{% endblock %}

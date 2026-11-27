@@ -1,0 +1,121 @@
+<!-- CareerPilot-MINI template: implementation coming next. -->
+
+{% extends "base.html" %}
+{% block title %}My Profile | CareerPilot AI{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <a class="brand" href="{{ url_for('main.dashboard') }}">
+            <span class="brand-icon"><i class="bi bi-compass-fill"></i></span>
+            CareerPilot<span class="brand-ai">AI</span>
+        </a>
+
+        <p class="menu-label">MENU</p>
+        <a class="side-link" href="{{ url_for('main.dashboard') }}">
+            <i class="bi bi-grid"></i> Dashboard
+        </a>
+        <a class="side-link active" href="{{ url_for('main.profile') }}">
+            <i class="bi bi-person"></i> My Profile
+        </a>
+        <a class="side-link" href="{{ url_for('main.assistant') }}">
+            <i class="bi bi-stars"></i> AI Assistant
+        </a>
+        <a class="side-link" href="{{ url_for('main.careers') }}">
+            <i class="bi bi-compass"></i> Explore Careers
+        </a>
+
+        <div class="sidebar-bottom">
+            <a class="side-link logout-link" href="{{ url_for('main.logout') }}">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <span class="small-muted">YOUR ACCOUNT</span>
+                <h5>My Profile</h5>
+            </div>
+            <div class="avatar">{{ current_user.name[0]|upper }}</div>
+        </header>
+
+        <div class="content-card profile-page-card">
+            <div class="profile-cover">
+                <div class="profile-big-avatar">
+                    {{ current_user.name[0]|upper }}
+                </div>
+                <div>
+                    <h4>{{ current_user.name }}</h4>
+                    <p>{{ current_user.email }}</p>
+                    <span class="profile-status">Student Account</span>
+                </div>
+            </div>
+
+            <div class="profile-form-area">
+                <h5>Personal Information</h5>
+                <p>Keep your student information updated.</p>
+
+                {% with messages = get_flashed_messages() %}
+                    {% for message in messages %}
+                        <div class="alert alert-success">{{ message }}</div>
+                    {% endfor %}
+                {% endwith %}
+
+                <form method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" name="name" class="form-control"
+                                   value="{{ current_user.name }}" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control"
+                                   value="{{ current_user.email }}" disabled>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Your Class</label>
+                            
+                            <select name="class_name" id="class_name" class="form-select">
+                            <option value="Class 6" {% if current_user.class_name == "Class 6" %}selected{% endif %}>Class 6</option>
+                            <option value="Class 7" {% if current_user.class_name == "Class 7" %}selected{% endif %}>Class 7</option>
+                            <option value="Class 8" {% if current_user.class_name == "Class 8" %}selected{% endif %}>Class 8</option>
+                            <option value="Class 9" {% if current_user.class_name == "Class 9" %}selected{% endif %}>Class 9</option>
+                            <option value="Class 10" {% if current_user.class_name == "Class 10" %}selected{% endif %}>Class 10</option>
+                            <option value="Class 11" {% if current_user.class_name == "Class 11" %}selected{% endif %}>Class 11</option>
+                            <option value="Class 12" {% if current_user.class_name == "Class 12" %}selected{% endif %}>Class 12</option>
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Your Stream</label>
+                            <select name="stream" class="form-select" required>
+                                <option value="Science PCM" {% if current_user.stream == 'Science PCM' %}selected{% endif %}>Science (PCM)</option>
+                                <option value="Science PCB" {% if current_user.stream == 'Science PCB' %}selected{% endif %}>Science (PCB)</option>
+                                <option value="Commerce" {% if current_user.stream == 'Commerce' %}selected{% endif %}>Commerce</option>
+                                <option value="Arts" {% if current_user.stream == 'Arts' %}selected{% endif %}>Arts / Humanities</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Your Interests</label>
+                            <textarea name="interests" class="form-control" rows="4"
+                                      placeholder="Example: Technology, coding, business, design...">{{ current_user.interests }}</textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn profile-save-btn">
+                        <i class="bi bi-check-circle"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

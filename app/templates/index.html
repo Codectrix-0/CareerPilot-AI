@@ -1,0 +1,116 @@
+<!-- CareerPilot-MINI template: implementation coming next. -->
+
+{% extends "base.html" %}
+{% block title %}CareerPilot AI | Discover Your Future{% endblock %}
+
+{% block content %}
+<nav class="landing-nav">
+    <a href="/" class="brand">
+        <span class="brand-icon"><i class="bi bi-compass-fill"></i></span>
+        CareerPilot<span class="brand-ai">AI</span>
+    </a>
+    <div class="landing-links">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="{{ url_for('main.login') }}" class="nav-login">Login</a>
+        <a href="{{ url_for('main.register') }}" class="nav-register">Get Started</a>
+    </div>
+</nav>
+
+<section class="hero-section">
+    <div class="hero-content">
+        <span class="hero-badge">
+            <i class="bi bi-stars"></i> YOUR PERSONAL AI CAREER GUIDE
+        </span>
+
+        <h1>Discover your path.<br>
+            <span>Design your future.</span>
+        </h1>
+
+        <p>
+            Confused about what to do after Class 12?
+            Explore career opportunities, understand your strengths
+            and get guidance from your personal AI assistant.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{{ url_for('main.register') }}" class="hero-primary">
+                Get Started Free <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#features" class="hero-secondary">Explore Features</a>
+        </div>
+
+        <div class="hero-note">
+            <i class="bi bi-check-circle-fill"></i>
+            Made for Class 11 and 12 students
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-card">
+            <div class="visual-top">
+                <div class="visual-icon"><i class="bi bi-stars"></i></div>
+                <div>
+                    <strong>CareerPilot AI</strong>
+                    <p>Your career companion</p>
+                </div>
+                <span class="visual-online"></span>
+            </div>
+
+            <div class="visual-message">
+                Hi there! 👋 Let's discover a career
+                that matches your interests and strengths.
+            </div>
+
+            <div class="visual-options">
+                <div><i class="bi bi-laptop"></i> Technology</div>
+                <div><i class="bi bi-graph-up-arrow"></i> Business</div>
+                <div><i class="bi bi-heart-pulse"></i> Healthcare</div>
+            </div>
+
+            <div class="visual-input">
+                Ask me about your future... <i class="bi bi-send-fill"></i>
+            </div>
+        </div>
+        <div class="floating-star"><i class="bi bi-stars"></i></div>
+    </div>
+</section>
+
+<section class="landing-features" id="features">
+    <div class="landing-section-title">
+        <span>YOUR FUTURE STARTS HERE</span>
+        <h2>Everything you need to move forward</h2>
+        <p>Simple tools to help you make confident career decisions.</p>
+    </div>
+
+    <div class="landing-feature-grid">
+        <div class="landing-feature">
+            <i class="bi bi-person-vcard"></i>
+            <h3>Student Profile</h3>
+            <p>Manage your subjects, stream, interests and personal details.</p>
+        </div>
+        <div class="landing-feature">
+            <i class="bi bi-stars"></i>
+            <h3>AI Career Assistant</h3>
+            <p>Ask questions and get guidance about your career possibilities.</p>
+        </div>
+        <div class="landing-feature">
+            <i class="bi bi-compass"></i>
+            <h3>Explore Careers</h3>
+            <p>Discover different career paths after Class 12.</p>
+        </div>
+    </div>
+</section>
+
+<section class="landing-about" id="about">
+    <h2>Your future. Your choices. Your journey.</h2>
+    <p>CareerPilot AI helps students explore possibilities and take their next step with confidence.</p>
+    <a href="{{ url_for('main.register') }}" class="hero-primary">
+        Create Your Free Account <i class="bi bi-arrow-right"></i>
+    </a>
+</section>
+
+<footer class="landing-footer">
+    © 2026 CareerPilot AI · Built to guide your future.
+</footer>
+{% endblock %}

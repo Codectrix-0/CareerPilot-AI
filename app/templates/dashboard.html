@@ -1,0 +1,140 @@
+<!-- CareerPilot-MINI template: implementation coming next. -->
+
+{% extends "base.html" %}
+{% block title %}Student Dashboard | CareerPilot AI{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <a class="brand" href="{{ url_for('main.dashboard') }}">
+            <span class="brand-icon"><i class="bi bi-compass-fill"></i></span>
+            CareerPilot<span class="brand-ai">AI</span>
+        </a>
+
+        <p class="menu-label">MENU</p>
+
+        <a class="side-link active" href="{{ url_for('main.dashboard') }}">
+            <i class="bi bi-grid"></i> Dashboard
+        </a>
+        <a class="side-link" href="{{ url_for('main.profile') }}">
+            <i class="bi bi-person"></i> My Profile
+        </a>
+        <a class="side-link" href="{{ url_for('main.assistant') }}">
+            <i class="bi bi-stars"></i> AI Assistant
+        </a>
+        <a class="side-link" href="{{ url_for('main.careers') }}">
+            <i class="bi bi-compass"></i> Explore Careers
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <i class="bi bi-lightbulb"></i>
+                <strong>Need guidance?</strong>
+                <p>Ask our AI assistant about your future.</p>
+                <a href="{{ url_for('main.assistant') }}">Start chatting →</a>
+            </div>
+            <a class="side-link logout-link" href="{{ url_for('main.logout') }}">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <span class="small-muted">STUDENT SPACE</span>
+                <h5>My Dashboard</h5>
+            </div>
+            <div class="topbar-user">
+                <div class="notification-icon"><i class="bi bi-bell"></i></div>
+                <div class="avatar">{{ current_user.name[0]|upper }}</div>
+                <strong>{{ current_user.name }}</strong>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <span class="welcome-tag">YOUR FUTURE, YOUR JOURNEY</span>
+                <h1>Hello, {{ current_user.name }}! 👋</h1>
+                <p>Discover your strengths, explore opportunities and build your future with confidence.</p>
+                <a href="{{ url_for('main.assistant') }}" class="primary-btn">
+                    <i class="bi bi-stars"></i> Talk to AI Assistant
+                </a>
+            </div>
+            <div class="banner-art">
+                <i class="bi bi-rocket-takeoff"></i>
+            </div>
+        </section>
+
+        <div class="section-heading">
+            <div>
+                <h4>Your workspace</h4>
+                <p>Everything you need to plan your future.</p>
+            </div>
+        </div>
+
+        <section class="feature-grid">
+            <a href="{{ url_for('main.profile') }}" class="feature-card">
+                <div class="feature-icon purple"><i class="bi bi-person-vcard"></i></div>
+                <h5>My Profile</h5>
+                <p>Manage your personal details, subjects and interests.</p>
+                <span>Manage profile <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a href="{{ url_for('main.assistant') }}" class="feature-card">
+                <div class="feature-icon blue"><i class="bi bi-stars"></i></div>
+                <h5>AI Career Assistant</h5>
+                <p>Get help with career questions and study choices.</p>
+                <span>Start conversation <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a href="{{ url_for('main.careers') }}" class="feature-card">
+                <div class="feature-icon green"><i class="bi bi-compass"></i></div>
+                <h5>Explore Careers</h5>
+                <p>Discover career paths that match your interests.</p>
+                <span>Explore options <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </section>
+
+        <section class="bottom-grid">
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h5>Your profile overview</h5>
+                        <p>Keep your information up to date.</p>
+                    </div>
+                    <a href="{{ url_for('main.profile') }}">Edit profile</a>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Class</span>
+                    <strong>{{ current_user.class_name or 'Not added' }}</strong>
+                </div>
+                <div class="profile-detail">
+                    <span>Stream</span>
+                    <strong>{{ current_user.stream or 'Not selected' }}</strong>
+                </div>
+                <div class="profile-detail">
+                    <span>Interests</span>
+                    <strong>{{ current_user.interests or 'Not added yet' }}</strong>
+                </div>
+            </div>
+
+            <div class="content-card ai-card">
+                <div class="ai-heading">
+                    <div class="feature-icon purple"><i class="bi bi-stars"></i></div>
+                    <span class="online-dot">AI ASSISTANT</span>
+                </div>
+                <h5>Not sure which career to choose?</h5>
+                <p>Tell us about your interests and subjects. Let's explore your possibilities together.</p>
+                <a href="{{ url_for('main.assistant') }}" class="primary-btn">Chat with AI <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            CareerPilot AI · Helping students find their direction.
+        </footer>
+    </main>
+</div>
+{% endblock %}

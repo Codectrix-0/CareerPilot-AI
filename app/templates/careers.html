@@ -1,0 +1,205 @@
+<!-- CareerPilot-MINI template: implementation coming next. -->
+
+{% extends "base.html" %}
+
+{% block title %}Explore Careers | CareerPilot AI{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a class="brand" href="{{ url_for('main.dashboard') }}">
+            <span class="brand-icon">
+                <i class="bi bi-compass-fill"></i>
+            </span>
+            CareerPilot<span class="brand-ai">AI</span>
+        </a>
+
+        <p class="menu-label">MENU</p>
+
+        <a class="side-link" href="{{ url_for('main.dashboard') }}">
+            <i class="bi bi-grid"></i> Dashboard
+        </a>
+
+        <a class="side-link" href="{{ url_for('main.profile') }}">
+            <i class="bi bi-person"></i> My Profile
+        </a>
+
+        <a class="side-link" href="{{ url_for('main.assistant') }}">
+            <i class="bi bi-stars"></i> AI Assistant
+        </a>
+
+        <a class="side-link active" href="{{ url_for('main.careers') }}">
+            <i class="bi bi-compass"></i> Explore Careers
+        </a>
+
+        <div class="sidebar-bottom">
+            <a class="side-link logout-link" href="{{ url_for('main.logout') }}">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="small-muted">DISCOVER YOUR FUTURE</span>
+                <h5>Explore Careers</h5>
+            </div>
+
+            <div class="avatar">
+                {{ current_user.name[0]|upper }}
+            </div>
+        </header>
+
+        <!-- Introduction -->
+        <section class="career-hero">
+            <div>
+                <span class="career-tag">YOUR FUTURE STARTS HERE</span>
+                <h1>Find a career that matches your dreams.</h1>
+                <p>
+                    Explore different career paths, understand the skills
+                    required and discover what you can become.
+                </p>
+
+                <a href="{{ url_for('main.assistant') }}"
+                   class="btn btn-primary mt-2">
+                    <i class="bi bi-stars"></i> Ask AI for Guidance
+                </a>
+            </div>
+        </section>
+
+        <!-- Search -->
+        <section class="career-search-section">
+            <h4>Discover Career Options</h4>
+            <p>Search for a career or explore the categories below.</p>
+
+            <input
+                type="text"
+                id="careerSearch"
+                class="form-control"
+                placeholder="Search careers... e.g. Doctor, Engineer, Designer">
+        </section>
+
+        <!-- Career Cards -->
+        <section class="career-grid" id="careerGrid">
+
+            <div class="career-card" data-career="doctor medical biology">
+                <div class="career-icon"><i class="bi bi-heart-pulse"></i></div>
+                <h5>Doctor</h5>
+                <p>Help people stay healthy and treat illnesses.</p>
+                <span>Medical & Healthcare</span>
+                <a href="https://neet.nta.nic.in/" target="_blank" rel="noopener noreferrer">Explore NEET <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+
+            <div class="career-card" data-career="engineer engineering technology">
+                <div class="career-icon"><i class="bi bi-cpu"></i></div>
+                <h5>Engineer</h5>
+                <p>Design and build solutions to real-world problems.</p>
+                <span>Engineering & Technology</span>
+                <a href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer">Explore JEE <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+
+            <div class="career-card" data-career="software developer coding computer">
+                <div class="career-icon"><i class="bi bi-code-slash"></i></div>
+                <h5>Software Developer</h5>
+                <p>Create websites, apps and computer programs.</p>
+                <span>Computer Science</span>
+                <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">Explore Careers <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+
+            <div class="career-card" data-career="business management entrepreneur">
+                <div class="career-icon"><i class="bi bi-briefcase"></i></div>
+                <h5>Business Manager</h5>
+                <p>Plan projects, manage teams and grow businesses.</p>
+                <span>Business & Management</span>
+                <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">Explore Careers <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+
+            <div class="career-card" data-career="designer graphic creative art">
+                <div class="career-icon"><i class="bi bi-palette"></i></div>
+                <h5>Graphic Designer</h5>
+                <p>Use creativity to design visual content and graphics.</p>
+                <span>Design & Creativity</span>
+                <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">Explore Careers <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+
+            <div class="career-card" data-career="lawyer legal advocate">
+                <div class="career-icon"><i class="bi bi-bank"></i></div>
+                <h5>Lawyer</h5>
+                <p>Understand laws and help people with legal matters.</p>
+                <span>Law & Public Service</span>
+                <a href="https://consortiumofnlus.ac.in/" target="_blank" rel="noopener noreferrer">Explore CLAT <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+
+            <div class="career-card" data-career="teacher education professor">
+                <div class="career-icon"><i class="bi bi-book"></i></div>
+                <h5>Teacher</h5>
+                <p>Teach students and help them develop knowledge.</p>
+                <span>Education</span>
+                <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">Explore Careers <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+
+            <div class="career-card" data-career="pilot aviation aircraft">
+                <div class="career-icon"><i class="bi bi-airplane"></i></div>
+                <h5>Pilot</h5>
+                <p>Train to fly aircraft and transport passengers safely.</p>
+                <span>Aviation</span>
+                <a href="https://www.dgca.gov.in/" target="_blank" rel="noopener noreferrer">Explore DGCA <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+
+        </section>
+
+        <p id="noCareers" class="text-center mt-4" hidden>
+            No careers found. Try another search.
+        </p>
+
+        <!-- Career Guidance -->
+        <section class="career-help">
+            <div>
+                <h4>Not sure which career to choose?</h4>
+                <p>
+                    Tell our AI assistant about your interests and strengths.
+                    It can help you explore suitable career options.
+                </p>
+            </div>
+
+            <a href="{{ url_for('main.assistant') }}" class="btn btn-light">
+                Talk to AI Assistant <i class="bi bi-arrow-right"></i>
+            </a>
+        </section>
+
+    </main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const search = document.getElementById("careerSearch");
+    const cards = document.querySelectorAll(".career-card");
+    const noCareers = document.getElementById("noCareers");
+
+    search.addEventListener("input", function () {
+        const query = search.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const searchableText =
+                (card.innerText + " " + card.dataset.career).toLowerCase();
+
+            const matches = searchableText.includes(query);
+
+            card.hidden = !matches;
+
+            if (matches) visibleCount++;
+        });
+
+        noCareers.hidden = visibleCount !== 0;
+    });
+});
+</script>
+
+{% endblock %}
