@@ -35,9 +35,8 @@ Our vision is simple:
 - Make career exploration accessible through a simple web interface.
 - Maintain individual student chat histories.
 - Build a centralized platform for career guidance.
-
+- 
 ---
-
 ## ✨ Features
 
 ### 👤 1. Student Authentication
