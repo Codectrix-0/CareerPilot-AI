@@ -126,8 +126,6 @@ CareerPilot AI follows a client-server architecture in which the frontend commun
                 |
                 v
         RESPONSE TO USER
-```
-
 ---
 
 ## 💻 How We Developed CareerPilot AI
